@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snoopy Mensagem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+
+    background: linear-gradient(270deg, #fff5f7, #ffe4ec, #fff5f7);
+    background-size: 600% 600%;
+    animation: fundoAnimado 10s ease infinite;
+}
+
+@keyframes fundoAnimado {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container, .final {
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Snoopy */
+.snoopy {
+    width: 150px;
+    max-width: 70vw;
+    animation: flutuar 2s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+    100% {transform: translateY(0);}
+}
+
+/* Nome gigante */
+#nomeGigante {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: clamp(40px, 10vw, 80px);
+    font-family: 'Dancing Script', cursive;
+    color: #ff4d6d;
+    text-shadow: 0 0 20px #ff8fab;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+}
+
+/* animação nome */
+@keyframes aparecerNome {
+    0% {transform: translate(-50%, -50%) scale(0); opacity:0;}
+    50% {transform: translate(-50%, -50%) scale(1.3); opacity:1;}
+    100% {transform: translate(-50%, -50%) scale(1); opacity:1;}
+}
+
+@keyframes pulseNome {
+    0% {transform: translate(-50%, -50%) scale(1);}
+    50% {transform: translate(-50%, -50%) scale(1.1);}
+    100% {transform: translate(-50%, -50%) scale(1);}
+}
+
+/* texto final */
+.final {
+    display: none;
+    padding: 20px;
+}
+
+.final p {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 6vw, 50px);
+    color: #ff4d6d;
+}
+
+/* coração */
+.big-heart {
+    font-size: 70px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+    100% {transform: scale(1);}
+}
+
+/* botões */
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+}
+
+.ver { background: #ff8fab; color: white; }
+.nao { background: #6c757d; color: white; }
+
+/* corações */
+.heart {
+    position: fixed;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* brilho */
+.sparkle {
+    position: fixed;
+    font-size: 16px;
+    animation: brilho 1.5s linear forwards;
+}
+
+@keyframes brilho {
+    0% {opacity: 1;}
+    100% {opacity: 0; transform: scale(2);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ÁUDIO (apenas som do YouTube convertido) -->
+<audio id="musica" src="fun-fun-fun.mp3"></audio>
+
+<div id="nomeGigante">GRAZIELE 💖</div>
+
+<div class="container" id="inicio">
+    <img id="snoopy" class="snoopy" src="https://media4.giphy.com/media/fOqzMnu0EhxmM/giphy.gif">
+    <button class="ver" onclick="verMensagem()">Ver mensagem</button>
+    <button class="nao" id="btnNao">Não ver mensagem</button>
+</div>
+
+<div class="final" id="final">
+    <div class="big-heart">💖</div>
+    <p></p>
+</div>
+
+<script>
+const btnNao = document.getElementById("btnNao");
+
+btnNao.addEventListener("mouseover", () => {
+    btnNao.style.position = "absolute";
+    btnNao.style.left = Math.random() * 80 + "vw";
+    btnNao.style.top = Math.random() * 80 + "vh";
+});
+
+function verMensagem() {
+    let nome = document.getElementById("nomeGigante");
+    let inicio = document.getElementById("inicio");
+    let musica = document.getElementById("musica");
+
+    // toca música (necessário clique no celular)
+    musica.play().catch(() => {});
+
+    inicio.style.display = "none";
+
+    nome.style.opacity = "1";
+    nome.style.animation = "aparecerNome 1s ease forwards";
+
+    setTimeout(() => {
+        nome.style.animation = "pulseNome 1s infinite";
+    }, 1000);
+
+    chuvaCoracoes();
+
+    setTimeout(() => {
+        nome.style.opacity = "0";
+    }, 3000);
+
+    setTimeout(() => {
+        document.getElementById("final").style.display = "block";
+        escreverTexto();
+    }, 3500);
+}
+
+const texto = "Princesa, vc e simplesmente fantastica maravilhosa e perfeita, vc sempre pode contar comigo pra tudo, e vc e capaz de qualquer coisa, amo vc 💖";
+let i = 0;
+
+function escreverTexto() {
+    const p = document.querySelector(".final p");
+    p.innerHTML = "";
+    i = 0;
+
+    let intervalo = setInterval(() => {
+        p.innerHTML += texto[i];
+        i++;
+        if (i >= texto.length) clearInterval(intervalo);
+    }, 40);
+}
+
+function chuvaCoracoes() {
+    for (let i = 0; i < 70; i++) {
+        let heart = document.createElement("div");
+        heart.innerText = "💖";
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 1) + "s";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+// brilhos
+setInterval(() => {
+    let s = document.createElement("div");
+    s.innerText = "✨";
+    s.className = "sparkle";
+
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1500);
+}, 200);
+</script>
+
+</body>
+</html>
